@@ -1,0 +1,15 @@
+日本語パックの導入方法
+
+インターネット接続後
+
+Settings
+ ↓
+Time & language
+ ↓
+Language & region
+ ↓
+Japanese
+ ↓
+Language options
+ ↓
+Download
