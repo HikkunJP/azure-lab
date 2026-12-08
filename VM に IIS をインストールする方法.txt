@@ -1,0 +1,129 @@
+Azure の Windows Server 2022 Datacenter Azure Edition に IIS (Internet Information Services) をインストールする手順をまとめます。
+
+方法① サーバーマネージャーからインストール（初心者向け）
+1. サーバーマネージャーを起動
+
+スタートメニュー → Server Manager
+
+2. 「役割と機能の追加」
+右上の Manage
+Add Roles and Features
+3. インストールタイプ
+Role-based or feature-based installation
+「Next」
+4. サーバー選択
+自分のサーバーを選択
+「Next」
+5. サーバーの役割
+Web Server (IIS) にチェック
+「Add Features」を選択
+「Next」
+6. 機能
+そのまま「Next」
+7. IIS役割サービス
+
+学習用途なら既定のままでOK
+
+以下を追加すると便利です。
+
+CGI
+HTTP Logging
+Request Monitor
+Static Content
+Default Document
+8. インストール
+「Install」
+数分待つ
+方法② PowerShellでインストール（おすすめ）
+
+管理者 PowerShell を開いて実行
+
+Install-WindowsFeature -Name Web-Server -IncludeManagementTools
+
+インストール確認
+
+Get-WindowsFeature *Web-Server*
+
+状態が
+
+[X] Web Server (IIS)
+
+になれば成功です。
+
+IISサービス確認
+
+実行
+
+Get-Service W3SVC
+
+結果
+
+Status   Name
+------   ----
+Running  W3SVC
+
+になればOKです。
+
+起動していない場合
+
+Start-Service W3SVC
+動作確認
+
+ブラウザで
+
+http://localhost
+
+を開く。
+
+次の画面が表示されれば成功です。
+
+Internet Information Services (IIS)
+Welcome
+Azureからアクセスできるようにする
+
+VM のパブリック IP からアクセスしたい場合は、Azure の NSG で TCP 80 を許可します。
+
+Azure Portal
+VM
+Networking
+Inbound port rules
+Add
+
+設定
+
+項目	値
+Source	Any
+Source Port	*
+Destination Port	80
+
+|Protocol|TCP| |Action|Allow| |Priority|300|
+
+保存
+
+インターネットから確認
+
+パブリックIPが
+
+*0.xxx.xxx.xxx
+
+なら
+
+http://20.xxx.xxx.xxx
+
+へアクセス。
+
+IIS の既定ページが表示されれば成功です。
+
+AZ-104学習向け次のステップ
+
+IIS インストール後は以下を試すと勉強になります。
+
+HTMLページ配置
+HTTPS(443)有効化
+DNS設定
+Azure Application Gateway
+Azure Load Balancer
+バックアップ作成
+IISログ確認
+
+これらは AZ-104 の学習内容とかなり相性が良いので、無料アカウント期間中の演習としておすすめです。
