@@ -1,0 +1,133 @@
+事前準備
+1. GitHubアカウント作成
+
+既に完了
+
+GitHubユーザー名: HikkunJP
+2. Webサイトを用意
+
+is-a.dev は
+
+ソフトウェア開発関連
+実際に表示できる
+
+サイトが必要です。
+
+例
+
+mkytify Azure Lab
+ 
+・Azure VM
+・Windows Server
+・IIS
+・GitHub
+・学習記録
+
+IISの既定ページだけよりも、
+
+Azure学習サイトらしい内容を載せる方が通りやすいです。
+
+3. Azure VMを起動
+
+パブリックIPから
+
+http://57.158.78.28
+
+で表示できることを確認
+
+ドメイン申請
+4. Fork
+
+以下を開く
+
+https://github.com/is-a-dev/register
+
+右上
+
+Fork
+5. domainsフォルダを開く
+domains
+
+に移動
+
+6. mkytify.jsonを作成
+
+例
+
+{
+  "owner": {
+    "username": "HikkunJP",
+    "email": "あなたのメールアドレス"
+  },
+  "records": {
+    "A": ["57.158.78.28"]
+  }
+}
+7. Commit
+Commit changes
+8. Pull Request作成
+Contribute
+↓
+Open pull request
+PRテンプレート記入
+9. チェックボックスを全て変更
+[ ]
+
+↓
+
+[x]
+10. Website Preview
+
+開始と終了のコメントは消さない
+
+<!-- WEBSITE_PREVIEW_START -->
+http://57.158.78.28
+<!-- WEBSITE_PREVIEW_END -->
+11. Website Purpose
+<!-- WEBSITE_PURPOSE_START -->
+Personal website for documenting my Azure, Windows Server and IIS learning projects.
+ 
+The site contains technical notes, lab exercises and software development related content.
+<!-- WEBSITE_PURPOSE_END -->
+12. コメントを削除しない
+
+絶対に
+
+<!-- WEBSITE_PREVIEW_START -->
+
+や
+
+<!-- WEBSITE_PURPOSE_END -->
+
+を削除しない
+
+申請後
+13. GitHub Actions確認
+
+PR画面で
+
+Checks
+
+または
+
+Actions
+
+を見る
+
+成功例
+
+Template ✅
+Label ✅
+14. レビュー待ち
+
+自動チェック通過後
+
+担当者レビュー
+
+↓
+
+マージ
+
+↓
+
+数分～数時間で有効
