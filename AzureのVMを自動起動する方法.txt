@@ -1,0 +1,78 @@
+AzureのVMを自動起動する方法は
+Azure VM の自動起動は、個人の Azure 環境なら主に次の3つの方法があります。
+
+方法1: Azure Automation（おすすめ）
+毎日決まった時間に起動する場合です。
+
+Azure Portal
+「Automation アカウント」を作成
+「Runbook」を作成
+以下の PowerShell を登録
+
+
+Start-AzVM `
+  -ResourceGroupName "リソースグループ名" `
+  -Name "VM名"
+スケジュールを設定
+毎日 9:00 起動
+平日のみ起動
+毎週月曜起動
+などが可能です。
+
+メリット
+
+無料枠で利用可能なことが多い
+Azure標準機能
+複数VMにも対応
+方法2: Logic Apps
+GUIで設定したい場合
+
+Logic Apps作成
+Recurrenceトリガー
+「Azure Virtual Machines - Start VM」
+を設定するだけです。
+
+初心者にはこちらが分かりやすいです。
+
+方法3: Start/Stop VM v2
+Microsoft提供の運用テンプレートです。
+
+特徴
+
+平日だけ起動
+夜間停止
+タグによる制御
+複数VM管理
+開発・検証環境向けです。
+
+あなたの場合（AZ-104学習用）
+今作った個人Azure環境なら、
+
+朝8:00 起動
+夜22:00 停止
+を Azure Automation で設定するのが一番勉強になります。
+
+AZ-104試験範囲でも
+
+Automation Account
+Runbook
+Managed Identity
+スケジュール
+が出てくるので実践練習になります。
+
+ただし注意
+VMを停止しても課金が完全には止まらない場合があります。
+
+停止は必ず Azure Portal から
+
+停止（割り当て解除）
+Stop (deallocate)
+の状態にしてください。
+
+状態が
+
+Stopped (deallocated)
+になっていればコンピュート料金は発生しません。
+
+今の Azure VM が Windows Server 2025 / B1s の無料枠利用中 なら、Automation を使った「毎朝起動・毎晩停止」の具体的な設定手順を画面付きで説明できます。
+
