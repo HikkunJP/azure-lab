@@ -1,0 +1,8 @@
+セキュリティ情報ページに、パスキーを設定する Entra ID でサインインする
+
+https://mysignins.microsoft.com/security-info
+
+マイアカウント
+セキュリティ情報
+＋サインイン方法の追加
+パスキーを選んで追加する
