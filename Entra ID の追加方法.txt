@@ -1,0 +1,96 @@
+１．Azure Portal にサインイン
+
+２．Microsoft Entra ID を開く
+
+３．左メニューの ユーザー を選択
+
+４．＋新しいユーザー をクリック
+
+５．新しいユーザーの作成 を選択
+
+６．各項目を入力
+
+例
+
+ユーザー プリンシパル名
+
+labuser
+
+
+※自動的に
+
+labuser@xxxxx.onmicrosoft.com
+
+
+となります。
+
+表示名
+
+Lab User
+
+
+パスワード
+
+自動生成
+または自分で設定
+
+７．作成 をクリック
+
+作成後
+
+ユーザー一覧に
+
+labuser@xxxxx.onmicrosoft.com
+
+が表示されます。
+
+これで
+
+Azure Portal
+Entra 管理センター
+
+へそのアカウントでサインインできます。
+
+AZ-104学習向けのおすすめ構成
+アカウント	用途
+live.jp	グローバル管理者
+labuser@xxxxx.onmicrosoft.com	一般ユーザー
+admin2@xxxxx.onmicrosoft.com	管理者練習用
+
+こうすると
+
+・ユーザー管理
+・グループ管理
+・RBAC
+・ロール割り当て
+・条件付きアクセス
+
+の演習ができます。
+
+作成しただけでは Azure VM を操作できないので、
+
+labuser@xxxxx.onmicrosoft.com
+
+に VM のオン・オフの権限を追加
+
+サブスクリプション
+アクセス制御(IAM)
+ロールの割り当て
+
+から
+
+・Desktop Virtualization Power On Off Contributor
+
+のロールを追加します。
+
+admin2@xxxxx.onmicrosoft.com
+
+に VM の管理ログインを許可するには
+
+・Windows Admin Center Administrator Login
+
+のロールを追加します。
+
+これも AZ-104 で頻出の内容です。
+
+学習目的なら、まず 「labuser を作成 → サインアウト → labuser で Azure Portal にログイン」 を試してみると、個人アカウントと Entra ID ユーザーの違いが分かりやすいです。
