@@ -1,0 +1,29 @@
+１．VM の Entra ID ログインを有効にする
+
+VM
+セキュリティ
+ID
+
+システム割り当ての状態をオンにする
+
+２．VM に Azure Active Direcrory の拡張機能をインストールする
+
+VM
+設定
+拡張機能とアプリケーション
+＋追加
+から
+AADLoginを追加
+
+３．Windows App の接続の設定を Entra ID に変更する
+
+設定
+リモートデスクトップ接続 > 全般
+サインイン方法を「Microsoft Entra ID」に変更する
+デバイス名に VM の名前を入力する
+
+保存で設定を保存
+
+３．接続して Entra ID でサインインする
+
+
