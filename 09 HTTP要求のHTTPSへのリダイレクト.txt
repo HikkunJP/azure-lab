@@ -1,0 +1,242 @@
+URL Rewriteがインストールされているか確認する方法とインストール方法
+
+IIS サーバーで URL Rewrite が入っているかは、非常に簡単に確認できます。
+
+確認方法① IISマネージャーで確認
+「IIS マネージャー」を起動
+サーバー名またはサイトをクリック
+
+画面中央の機能一覧に
+
+URL Rewrite
+
+
+が表示されていればインストール済みです。
+
+例えば次のようなアイコンがあります。
+
+ASP
+Authentication
+Compression
+Default Document
+Directory Browsing
+URL Rewrite
+
+
+表示されていなければ未インストールです。
+
+確認方法② PowerShell
+
+管理者で PowerShell を開き
+
+Get-WebGlobalModule | Where-Object {$_.Name -like "*Rewrite*"}
+
+実行
+
+インストール済みなら
+
+RewriteModule
+
+のような結果が表示されます。
+
+確認方法③ サーバーのインストールフォルダ
+
+エクスプローラーで
+
+C:\Program Files\IIS\
+ 
+
+を開きます。
+
+以下が存在するか確認
+
+C:\Program Files\IIS\Rewrite\
+
+存在すればインストール済みです。
+
+インストール方法
+
+Microsoft公式からダウンロードできます。
+
+現在の公式ページ
+
+https://www.iis.net/downloads/microsoft/url-rewrite
+
+通常は
+
+rewrite_amd64.msi
+
+をダウンロードします。
+
+サーバーへインストール
+rewrite_amd64.msi を実行
+Next
+Install
+Finish
+
+所要時間は1分程度です。
+
+インストール後
+
+IIS を再起動
+
+管理者コマンドプロンプト
+
+iisreset
+
+または
+
+net stop was /y
+net start w3svc
+Azure VM の場合
+
+今の Azure VM なら、まず IIS マネージャーを開いて
+
+URL Rewrite
+
+
+のアイコンが見えるか確認してください。
+
+見えているなら、そのまま HTTP → HTTPS リダイレクト設定に進めます。
+
+見えない場合は URL Rewrite をインストールしましょう。どちらの状態か教えてください。
+
+
+IISのHTTPリクエストをHTTPSにリダイレクトするには
+
+IIS で HTTP を HTTPS に自動転送する方法はいくつかありますが、一番簡単なのは 「HTTP Redirect」機能 または URL Rewrite」機能です。
+
+Let's Encrypt + IIS の構成なら、通常は URL Rewrite をおすすめします。
+
+方法1: URL Rewrite を使う（推奨）
+1. URL Rewrite をインストール
+
+サーバーマネージャー → IIS マネージャーで
+
+URL Rewrite
+
+
+が表示されていればインストール済みです。
+
+表示が無ければ Microsoft の URL Rewrite モジュールをインストールします。
+
+2. IISマネージャー
+
+対象サイトを選択
+
+サイト
+ └ Default Web Site
+
+3. URL Rewrite を開く
+URL Rewrite
+→ Add Rule(s)
+→ Blank Rule
+
+4. 以下を設定
+
+Name
+
+Redirect to HTTPS
+
+
+Match URL
+
+Requested URL: Matches the Pattern
+Using: Regular Expressions
+Pattern: (.*)
+
+
+Conditions
+
+「Add」
+
+Condition input:
+{HTTPS}
+
+Pattern:
+off
+
+
+Action
+
+Action type:
+Redirect
+
+Redirect URL:
+https://{HTTP_HOST}/{R:1}
+
+Append query string:
+True
+
+Redirect type:
+Permanent (301)
+
+5. Apply
+
+右側の
+
+Apply
+
+
+をクリック
+
+web.config に直接書く場合
+
+サイトの
+
+web.config
+
+へ追加します。
+
+<configuration>
+  <system.webServer>
+    <rewrite>
+      <rules>
+        <rule name="HTTP to HTTPS" stopProcessing="true">
+          <match url="(.*)" />
+          <conditions>
+            <add input="{HTTPS}" pattern="off" />
+          </conditions>
+          <action
+            type="Redirect"
+            url="https://{HTTP_HOST}/{R:1}"
+            redirectType="Permanent" />
+        </rule>
+      </rules>
+    </rewrite>
+  </system.webServer>
+</configuration>
+動作確認
+
+ブラウザで
+
+http://mkytify.dpdns.org
+
+へアクセスし、
+
+https://mkytify.dpdns.org
+
+へ自動遷移すれば成功です。
+
+注意
+
+まずは SSL 証明書が正常にバインドされていることを確認してください。
+
+IIS マネージャー
+
+Sites
+ ↓
+Bindings...
+
+
+で
+
+Type: https
+Port: 443
+Host name: mkytify.dpdns.org
+Certificate: Let's Encrypt
+
+
+が登録されている状態でリダイレクトを設定します。
+
+今ちょうど Win-ACME の設定中だったので、まずは 443のHTTPSサイトが正常に開ける状態になってから HTTP→HTTPS リダイレクトを有効にするのがおすすめです。HTTPS バインドの状態が分かれば、次に確認する画面を案内できます。
