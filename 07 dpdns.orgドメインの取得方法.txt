@@ -1,0 +1,17 @@
+１．DigitalPlat Domains にアクセスする
+
+　https://domain.digitalplat.org/
+
+２．Register a domain からドメインを登録する
+
+３．ドメイン検索をし、無料の dpdns.org を選択して登録する
+
+４．ドメイン登録が終わったらドメインレコードにAレコードを追加する
+
+　種類 A
+　名前 @
+　値   Public IPアドレス
+　TTL 300
+
+５．登録したドメインが nslookup で名前解決できるか確認する
+
