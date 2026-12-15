@@ -1,0 +1,330 @@
+# Azure VM (Windows Server 2022 + IIS) への Let's Encrypt 導入手順
+
+## 事前準備
+
+### Azure 側
+
+- Azure VM を作成
+- パブリック IP を割り当て
+- ネットワーク セキュリティ グループ (NSG) で以下を許可
+  - TCP 80
+  - TCP 443
+
+### IIS 側
+
+- IIS をインストール
+- Web サイトを作成
+- HTTP(80) で公開できることを確認
+
+### DNS 側
+
+DDNS または独自ドメインを Azure VM のパブリック IP に向ける
+
+例
+
+```
+mkytify.dpdns.org
+→ Azure VM Public IP
+```
+
+### 動作確認
+
+ブラウザで以下へアクセスできること
+
+```
+http://mkytify.dpdns.org
+```
+
+---
+
+## Win-ACME インストール
+
+Win-ACME をダウンロード
+
+```
+https://www.win-acme.com/
+```
+
+ZIP を展開
+
+例
+
+```
+C:\Tools\win-acme
+```
+
+---
+
+## Win-ACME 実行
+
+管理者権限のコマンドプロンプトを開く
+
+```cmd
+cd C:\Tools\win-acme
+wacs.exe
+```
+
+---
+
+## 証明書作成
+
+メニュー
+
+```text
+N: Create certificate (default settings)
+M: Create certificate (full options)
+```
+
+選択
+
+```text
+M
+```
+
+---
+
+## ドメイン指定方法
+
+表示
+
+```text
+How shall we determine the domain(s) to include in the certificate?
+```
+
+選択
+
+```text
+2
+```
+
+Manual input
+
+---
+
+## ホスト名入力
+
+表示
+
+```text
+Host:
+```
+
+入力
+
+```text
+mkytify.dpdns.org
+```
+
+---
+
+## Friendly Name
+
+表示
+
+```text
+Friendly name '[Manual] mkytify.dpdns.org'
+```
+
+選択
+
+```text
+Enter
+```
+
+そのまま採用
+
+---
+
+## 証明書分割方法
+
+表示
+
+```text
+Would you like to split this source into multiple certificates?
+```
+
+選択
+
+```text
+4
+```
+
+Single certificate
+
+---
+
+## ドメイン所有確認方法
+
+表示
+
+```text
+How would you like prove ownership for the domain(s)?
+```
+
+選択
+
+```text
+2
+```
+
+Serve verification files from memory
+
+---
+
+## 鍵の種類
+
+表示
+
+```text
+What kind of private key should be used for the certificate?
+```
+
+選択
+
+```text
+2
+```
+
+RSA key
+
+---
+
+## 証明書保存方法
+
+表示
+
+```text
+How would you like to store the certificate?
+```
+
+選択
+
+```text
+4
+```
+
+Windows Certificate Store
+
+---
+
+## 保存先ストア
+
+表示
+
+```text
+Choose store to use
+```
+
+選択
+
+```text
+1
+```
+
+WebHosting
+
+---
+
+## 追加保存
+
+表示
+
+```text
+Would you like to store it in another way too?
+```
+
+選択
+
+```text
+5
+```
+
+No additional store
+
+---
+
+## 自動更新タスク
+
+表示
+
+```text
+Do you want to specify the user the task will run as?
+```
+
+選択
+
+```text
+n
+```
+
+既定値を利用
+
+---
+
+## 証明書発行
+
+Win-ACME が以下を実施
+
+- ドメイン所有確認
+- Let's Encrypt 証明書取得
+- Windows Certificate Store 登録
+- 更新タスク作成
+
+成功すると
+
+```text
+Authorization result: valid
+Renewal created
+```
+
+などが表示される
+
+---
+
+## 確認方法
+
+### ブラウザ
+
+```
+https://mkytify.dpdns.org
+```
+
+へアクセス
+
+鍵マークが表示されることを確認
+
+### IIS
+
+IIS マネージャー
+
+```
+サーバー名
+↓
+Server Certificates
+```
+
+証明書が存在することを確認
+
+### Win-ACME 更新確認
+
+```cmd
+wacs.exe
+```
+
+↓
+
+```text
+A
+```
+
+Manage renewals
+
+更新設定を確認
+
+---
+
+## 運用
+
+Let's Encrypt の証明書有効期限は 90 日。
+
+Win-ACME が作成したタスクスケジューラにより、自動更新が実施されるため通常は手動更新不要。
