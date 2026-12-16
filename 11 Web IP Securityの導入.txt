@@ -1,0 +1,24 @@
+IP and Domain Restrictions は、IISレベルで「どのIPアドレスからのアクセスを許可・拒否するか」を制御する機能です。
+
+Azure NSGが「サーバー入口の防御」だとすると、
+
+NSG = VMに到達させるか
+IIS IP Restrictions = Webサイトに到達させるか
+
+という違いがあります。
+
+学習用におすすめの構成
+
+まず機能を追加します。
+
+Install-WindowsFeature Web-IP-Security
+
+インストール後、IISを再起動します。
+
+iisreset
+
+するとサイトの機能ビューに
+
+IP Address and Domain Restrictions
+
+が追加されます。
